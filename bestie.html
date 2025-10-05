@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bestie Compatibility Meter: 100% Scientific</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace; /* A scientific, serious font! */
+            background-color: #e6f7ff; /* Very light blue */
+            color: #004d40; /* Dark green/teal */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            background-color: #ffffff;
+            border: 6px solid #ff1493; /* Deep Pink Border */
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 12px 25px rgba(255, 20, 147, 0.5);
+            max-width: 600px;
+            width: 90%;
+        }
+        h1 {
+            color: #ff1493;
+            font-size: 2.2em;
+            text-shadow: 1px 1px 0px #000000;
+            margin-bottom: 30px;
+        }
+        .step {
+            margin: 25px 0;
+            padding: 15px;
+            border-bottom: 2px dashed #00bcd4; /* Light Blue separator */
+        }
+        .question {
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        .option {
+            display: block; /* Make buttons stack */
+            margin: 10px auto;
+            padding: 12px 25px;
+            background-color: #ffcc00; /* Yellow button */
+            border: 3px solid #ff1493;
+            border-radius: 50px; /* Circular for fun */
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+            max-width: 80%;
+        }
+        .option:hover {
+            transform: scale(1.05);
+        }
+        .final-message {
+            margin-top: 40px;
+            font-size: 1.6em;
+            color: #4b0082; /* Indigo/Purple */
+            font-style: italic;
+            font-weight: bold;
+            border-top: 3px solid #ff1493;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔬 BESTIE CONNECTION ANALYSIS 🔬</h1>
+    
+    <div class="step">
+        <div class="question">STEP 1: When I cancel plans to watch a terrible movie and eat snacks, you think:</div>
+        <div class="option" onclick="alert('❌ ERROR: This is the wrong frequency. Try the correct one.')">A) Oh no, our social life!</div>
+        <div class="option" onclick="nextStep(2)">B) Finally! My kind of effort level!</div>
+    </div>
+
+    <div class="step" id="step2" style="display:none;">
+        <div class="question">STEP 2: Our connection can be best described as:</div>
+        <div class="option" onclick="alert('❌ ERROR: TOO GENERIC. Think of our unique madness!')">A) Soulmates who just get each other.</div>
+        <div class="option" onclick="nextStep(3)">B) Two chaotic toddlers with a mutual addiction to tea/coffee/gossip.</div>
+    </div>
+    
+    <div class="step" id="step3" style="display:none;">
+        <div class="question">STEP 3: When I'm having a bad day, the most effective thing you do is:</div>
+        <div class="option" onclick="nextStep(4)">A) Immediately drop everything and send me that specific animal meme.</div>
+        <div class="option" onclick="alert('❌ ERROR. Nice thought, but the meme is the real medicine.')">B) Give me very deep, life-altering advice.</div>
+    </div>
+    
+    <div class="step" id="step4" style="display:none;">
+        <div class="question">FINAL STEP: Press this button to see the scientifically calculated results of our friendship!</div>
+        <div class="option" onclick="showFinalMessage()">ANALYZE FRIENDSHIP DATA</div>
+    </div>
+    
+    <div class="final-message" id="result" style="display:none;">
+        🌟 *ANALYSIS COMPLETE!* 🌟<br>
+        <br>
+        *Compatibility Score:* $\text{1000} \text{/100}$ (It broke the meter).<br>
+        <br>
+        Tum mere life ka *sabse zaroori paagalpan* ho! Thank you for dealing with my nonsense. *Love you, Yaar!*
+    </div>
+
+</div>
+
+<script>
+    function nextStep(stepNumber) {
+        // Hide the current step
+        document.querySelector('.step:nth-child(' + (stepNumber - 1) + ')').style.display = 'none';
+        
+        // Show the next step
+        document.getElementById('step' + stepNumber).style.display = 'block';
+    }
+
+    function showFinalMessage() {
+        // Hide the last step
+        document.getElementById('step4').style.display = 'none';
+        
+        // Show the final message
+        document.getElementById('result').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
